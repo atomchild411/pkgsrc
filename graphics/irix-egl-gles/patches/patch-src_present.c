@@ -1,17 +1,26 @@
 $NetBSD$
 
 From the author's repository, commits 1287c30 (release the root GL context after
-each use, on every thread) and 861467a (window-capable GLX configs first, whole
-frames after a create or resize, more debug output).
+each use, on every thread), 861467a (window-capable GLX configs first, whole
+frames after a create or resize, more debug output), b8d3990 (copies reset the
+pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
+9368e9f (sync the window resize before copying the whole frame in).
 
 --- src/present.c.orig
 +++ src/present.c
-@@ -24,12 +24,12 @@
+@@ -24,12 +24,19 @@
  #include "state.h"
  #include "gen/api.h"
  
 -void ieg_glx_forget(struct ieg_display *dpy);
  
++#ifndef GL_POST_COLOR_MATRIX_RED_BIAS_SGI
++#define GL_POST_COLOR_MATRIX_RED_BIAS_SGI 0x80B8
++#endif
++#ifndef GL_COLOR
++#define GL_COLOR 0x1800
++#endif
++
  struct present {
      Window parent, child;
      int w, h;               /* child size = last frame size */
@@ -20,7 +29,7 @@ frames after a create or resize, more debug output).
      GLXDrawable src;        /* where the last frame is; None if gone */
      struct present *next;
  };
-@@ -45,7 +45,11 @@ x_error(Display *d, XErrorEvent *e)
+@@ -45,7 +52,11 @@
      char text[128];
  
      XGetErrorText(d, e->error_code, text, sizeof text);
@@ -33,7 +42,12 @@ frames after a create or resize, more debug output).
      return 0;
  }
  
-@@ -66,6 +70,8 @@ copy(struct ieg_display *dpy, GLXContext ctx, struct present *p, const int *rect
+@@ -63,9 +74,13 @@
+ static void
+ copy(struct ieg_display *dpy, GLXContext ctx, struct present *p, const int *rects, int n)
+ {
++    static const GLenum scale[4] = { GL_RED_SCALE, GL_GREEN_SCALE, GL_BLUE_SCALE, GL_ALPHA_SCALE };
++    static const GLenum bias[4] = { GL_RED_BIAS, GL_GREEN_BIAS, GL_BLUE_BIAS, GL_ALPHA_BIAS };
      GLfloat ortho[16] = { 0 };
      int i, whole[4];
  
@@ -42,7 +56,31 @@ frames after a create or resize, more debug output).
      if (!G.glXMakeCurrentReadSGI(dpy->x, p->child, p->src, ctx)) {
          ieg_once("present-current", "cannot read a pbuffer while drawing to a window here");
          ieg_glx_forget(dpy);
-@@ -136,6 +142,8 @@ watch(void *arg)
+@@ -74,6 +89,23 @@
+     ieg_glx_forget(dpy);
+     G.glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_PIXEL_MODE_BIT | GL_VIEWPORT_BIT | GL_TRANSFORM_BIT
+         | GL_CURRENT_BIT | GL_SCISSOR_BIT | GL_STENCIL_BUFFER_BIT);
++    /* glCopyPixels goes through the pixel transfer path: a colour matrix or
++     * scale and bias left set would recolour the frame on its way (a white
++     * page came out yellow through the ARGB matrix). The pixel state was
++     * pushed with GL_PIXEL_MODE_BIT; the colour matrix is a matrix stack. */
++    G.glPixelTransferf(GL_MAP_COLOR, 0.0f);
++    for (i = 0; i < 4; i++) {
++        G.glPixelTransferf(scale[i], 1.0f);
++        G.glPixelTransferf(bias[i], 0.0f);
++    }
++    if (dpy->caps.color_matrix) {
++        /* identity is what every user of the colour matrix leaves; the
++         * matrix mode comes back with GL_TRANSFORM_BIT */
++        for (i = 0; i < 4; i++)
++            G.glPixelTransferf(GL_POST_COLOR_MATRIX_RED_BIAS_SGI + i, 0.0f);
++        G.glMatrixMode(GL_COLOR);
++        G.glLoadIdentity();
++    }
+     for (i = dpy->caps.units - 1; i >= 0; i--) {
+         if (G.glActiveTextureARB != NULL && dpy->caps.units > 1)
+             G.glActiveTextureARB(0x84C0 + i);
+@@ -136,6 +168,8 @@
      struct ieg_display *dpy = arg;
      XEvent ev;
  
@@ -51,7 +89,7 @@ frames after a create or resize, more debug output).
      for (;;) {
          struct present *p;
          int r[4];
-@@ -150,6 +158,11 @@ watch(void *arg)
+@@ -150,11 +184,36 @@
          for (p = presents; p != NULL; p = p->next)
              if (p->child == ev.xexpose.window && p->src != None)
                  copy(dpy, dpy->root, p, r, 1);
@@ -63,7 +101,32 @@ frames after a create or resize, more debug output).
          ieg_unlock();
      }
      return NULL;
-@@ -179,12 +192,16 @@ find(struct ieg_display *dpy, Window parent, int w, int h, int flip)
+ }
+ 
++/* The watcher makes GL calls (glXMakeCurrentReadSGI, glCopyPixels), and on
++ * SGI graphics those run deep in the driver: IRIX's default thread stack
++ * (128 KB) is too small for them, and running out kills the whole process
++ * ("process or stack limit exceeded"). Moving and resizing the window send
++ * it a burst of exposes. */
++#define WATCHER_STACK (1024 * 1024)
++
++static int
++start_watcher(struct ieg_display *dpy)
++{
++    pthread_attr_t attr;
++    int ok;
++
++    pthread_attr_init(&attr);
++    pthread_attr_setstacksize(&attr, WATCHER_STACK);
++    ok = pthread_create(&watcher, &attr, watch, dpy) == 0;
++    pthread_attr_destroy(&attr);
++    return ok;
++}
++
+ static struct present *
+ find(struct ieg_display *dpy, Window parent, int w, int h, int flip)
+ {
+@@ -179,26 +238,35 @@
          swa.colormap = XCreateColormap(dpy->x, RootWindow(dpy->x, dpy->screen), vi->visual, AllocNone);
          swa.border_pixel = 0;
          swa.background_pixmap = None;
@@ -81,15 +144,27 @@ frames after a create or resize, more debug output).
          p->next = presents;
          presents = p;
          if (watch_x != NULL) {
-@@ -199,6 +216,7 @@ find(struct ieg_display *dpy, Window parent, int w, int h, int flip)
+             XSelectInput(watch_x, p->child, ExposureMask);
+             XFlush(watch_x);
+-            if (!watching && pthread_create(&watcher, NULL, watch, dpy) == 0)
++            if (!watching && start_watcher(dpy))
+                 watching = 1;
+         }
+         ieg_dbg(1, "presenting into window %#lx (a child of %#lx), %dx%d", (unsigned long)p->child,
+             (unsigned long)parent, w, h);
+     } else if (p->w != w || p->h != h) {
++        /* Synced before the whole frame is copied in: GL draws into the
++         * window at the size the server has, and an unsynced copy is cut off
++         * at the old size, leaving the new part unpainted until an expose. */
          XResizeWindow(dpy->x, p->child, w, h);
++        XSync(dpy->x, False);
          p->w = w;
          p->h = h;
 +        p->whole = 1;
      }
      p->flip = flip;
      return p;
-@@ -225,7 +243,11 @@ ieg_eglPresentToWindowIRIX(EGLDisplay d, EGLNativeWindowType parent, EGLint widt
+@@ -225,7 +293,11 @@
          return EGL_FALSE;
      }
      p->src = ctx->drawable;
