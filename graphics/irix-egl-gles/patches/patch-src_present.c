@@ -7,6 +7,8 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
 9368e9f (sync the window resize before copying the whole frame in).
 Also commit b319873 (viewport and scissor follow a context onto another drawable,
 more debug output, IRIX_EGL_DUMP).
+Also commit d21f00d (pbuffers from the configuration with the least
+accumulation, a pool budget in pixels).
 
 --- src/present.c.orig
 +++ src/present.c
@@ -51,7 +53,7 @@ more debug output, IRIX_EGL_DUMP).
      return 0;
  }
  
-@@ -63,9 +75,13 @@
+@@ -63,9 +75,16 @@
  static void
  copy(struct ieg_display *dpy, GLXContext ctx, struct present *p, const int *rects, int n)
  {
@@ -60,12 +62,15 @@ more debug output, IRIX_EGL_DUMP).
      GLfloat ortho[16] = { 0 };
      int i, whole[4];
  
++    /* the window's own configuration's context where pbuffers have another one */
++    if (dpy->present != NULL)
++        ctx = dpy->present;
 +    ieg_dbg(3, "present: glXMakeCurrentReadSGI(window %#lx, pbuffer %#lx, %p)", (unsigned long)p->child,
 +        (unsigned long)p->src, (void *)ctx);
      if (!G.glXMakeCurrentReadSGI(dpy->x, p->child, p->src, ctx)) {
          ieg_once("present-current", "cannot read a pbuffer while drawing to a window here");
          ieg_glx_forget(dpy);
-@@ -74,6 +90,23 @@
+@@ -74,6 +93,23 @@
      ieg_glx_forget(dpy);
      G.glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_PIXEL_MODE_BIT | GL_VIEWPORT_BIT | GL_TRANSFORM_BIT
          | GL_CURRENT_BIT | GL_SCISSOR_BIT | GL_STENCIL_BUFFER_BIT);
@@ -89,10 +94,30 @@ more debug output, IRIX_EGL_DUMP).
      for (i = dpy->caps.units - 1; i >= 0; i--) {
          if (G.glActiveTextureARB != NULL && dpy->caps.units > 1)
              G.glActiveTextureARB(0x84C0 + i);
-@@ -130,12 +163,47 @@
+@@ -85,10 +121,10 @@
+     G.glDisable(GL_DEPTH_TEST);
+     G.glDisable(GL_ALPHA_TEST);
+     G.glColorMask(1, 1, 1, 1);
+-    if (dpy->root_config->doublebuffer) {
++    if (dpy->present_config->doublebuffer)
+         G.glDrawBuffer(GL_FRONT);
++    if (dpy->root_config->doublebuffer)
+         G.glReadBuffer(GL_BACK);
+-    }
+     G.glViewport(0, 0, p->w, p->h);
+     ortho[0] = 2.0f / p->w;
+     ortho[5] = 2.0f / p->h;
+@@ -128,6 +164,44 @@
+     }
+     G.glPopAttrib();
      G.glFlush();
- }
- 
++    if (dpy->present != NULL) {
++        /* free for the next thread that presents (GLX refuses a context current on another) */
++        G.glXMakeCurrent(dpy->x, None, NULL);
++        ieg_glx_forget(dpy);
++    }
++}
++
 +/* IRIX_EGL_DUMP=dir: each whole frame presented is written as two PPMs,
 + * what the pbuffer holds and what the window shows after the copy, to
 + * tell a frame drawn wrong from one copied wrong. For debugging. */
@@ -124,11 +149,10 @@ more debug output, IRIX_EGL_DUMP).
 +        ieg_dbg(1, "dumped %s", path);
 +    }
 +    free(px);
-+}
-+
+ }
+ 
  static void *
- watch(void *arg)
- {
+@@ -136,6 +210,8 @@
      struct ieg_display *dpy = arg;
      XEvent ev;
  
@@ -137,7 +161,7 @@ more debug output, IRIX_EGL_DUMP).
      for (;;) {
          struct present *p;
          int r[4];
-@@ -150,11 +218,36 @@
+@@ -150,17 +226,42 @@
          for (p = presents; p != NULL; p = p->next)
              if (p->child == ev.xexpose.window && p->src != None)
                  copy(dpy, dpy->root, p, r, 1);
@@ -174,7 +198,14 @@ more debug output, IRIX_EGL_DUMP).
  static struct present *
  find(struct ieg_display *dpy, Window parent, int w, int h, int flip)
  {
-@@ -179,26 +272,35 @@
+     struct present *p;
+     XSetWindowAttributes swa;
+-    XVisualInfo *vi = dpy->root_config->vi;
++    XVisualInfo *vi = dpy->present_config != NULL ? dpy->present_config->vi : NULL;
+ 
+     for (p = presents; p != NULL; p = p->next)
+         if (p->parent == parent)
+@@ -179,26 +280,35 @@
          swa.colormap = XCreateColormap(dpy->x, RootWindow(dpy->x, dpy->screen), vi->visual, AllocNone);
          swa.border_pixel = 0;
          swa.background_pixmap = None;
@@ -212,7 +243,7 @@ more debug output, IRIX_EGL_DUMP).
      }
      p->flip = flip;
      return p;
-@@ -225,7 +327,21 @@
+@@ -225,7 +335,25 @@
          return EGL_FALSE;
      }
      p->src = ctx->drawable;
@@ -224,11 +255,15 @@ more debug output, IRIX_EGL_DUMP).
 +        (unsigned long)p->child, n_rects > 0 && rects != NULL && !p->whole ? "rects" : "whole");
 +    copy(dpy, ctx->glx, p, rects, n_rects > 0 && rects != NULL && !p->whole ? n_rects : 0);
 +    if (p->whole && getenv("IRIX_EGL_DUMP") != NULL) {
-+        /* current: drawing to the window, reading the pbuffer */
++        /* current: drawing to the window, reading the pbuffer (again: copy() lets go of its own context) */
++        if (dpy->present != NULL)
++            G.glXMakeCurrentReadSGI(dpy->x, p->child, p->src, dpy->present);
 +        dump(dpy, p, "pbuffer", dpy->root_config->doublebuffer ? GL_BACK : GL_FRONT);
-+        if (G.glXMakeCurrentReadSGI(dpy->x, p->child, p->child, ctx->glx)) {
++        if (G.glXMakeCurrentReadSGI(dpy->x, p->child, p->child, dpy->present ? dpy->present : ctx->glx)) {
 +            dump(dpy, p, "window", GL_FRONT);
 +        }
++        if (dpy->present != NULL)
++            G.glXMakeCurrent(dpy->x, None, NULL);
 +        ieg_glx_forget(dpy);
 +    }
 +    p->whole = 0;

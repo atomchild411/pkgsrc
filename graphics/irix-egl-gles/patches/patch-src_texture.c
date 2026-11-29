@@ -5,6 +5,7 @@ start clear, not with old graphics memory.
 Also commits b319873 (viewport and scissor follow a context onto another drawable,
 more debug output, IRIX_EGL_DUMP) and 5a97934 (zero-filled textures read with packed rows, uploads reset the
 row length).
+Also commit 115f7fb (comment wording).
 
 --- src/texture.c.orig
 +++ src/texture.c
@@ -38,7 +39,7 @@ row length).
 +        void *zero = calloc((size_t)t->pw * t->ph, 4);
 +        /* Read as packed rows of pw: GL still has whatever unpack state the last upload left
 +         * (a row length, after a sub-rectangle), which read past the end of this buffer (a
-+         * crash where the image travels as GLX protocol, under revenir; old heap contents,
++         * crash where the image travels as GLX protocol (an emulated system); old heap contents,
 +         * other pictures, in the texture on the VPro). */
 +        G.glPixelStorei(GL_UNPACK_ALIGNMENT, 4);
 +        G.glPixelStorei(GL_UNPACK_ROW_LENGTH, 0);

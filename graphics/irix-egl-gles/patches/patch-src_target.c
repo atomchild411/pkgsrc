@@ -6,6 +6,8 @@ frames after a create or resize, more debug output) and a667998 (pbuffers start
 white and textures made without pixels start clear, not with old graphics memory).
 Also commit b319873 (viewport and scissor follow a context onto another drawable,
 more debug output, IRIX_EGL_DUMP).
+Also commit d21f00d (pbuffers from the configuration with the least
+accumulation, a pool budget in pixels).
 
 --- src/target.c.orig
 +++ src/target.c
@@ -103,7 +105,7 @@ more debug output, IRIX_EGL_DUMP).
          ieg_once("pbuffer-fail", "cannot create a %dx%d pbuffer (out of pbuffer memory?)", w, h);
          return NULL;
      }
-@@ -73,7 +138,10 @@
+@@ -73,14 +138,34 @@
      pb->id = id;
      pb->w = w;
      pb->h = h;
@@ -115,7 +117,62 @@ more debug output, IRIX_EGL_DUMP).
      return pb;
  }
  
-@@ -157,7 +225,7 @@
++/* Pixels the pool may keep, besides its POOL_MAX entries: on the VPro every pooled pbuffer holds
++ * board memory the X server and textures need too (8 bytes a pixel and more), and old sizes pile
++ * up after resizes. IRIX_EGL_POOL_PIXELS overrides. */
++static long
++pool_pixels(void)
++{
++    static long px = -1;
++    if (px < 0) {
++        const char *e = getenv("IRIX_EGL_POOL_PIXELS");
++        px = e != NULL ? atol(e) : 2000000L;
++        if (px < 0)
++            px = 0;
++    }
++    return px;
++}
++
+ void
+ ieg_pbuf_put(struct ieg_display *dpy, struct ieg_pbuf *pb)
+ {
+-    struct ieg_pbuf **pp;
++    struct ieg_pbuf **pp, *drop;
++    long kept = 0;
+     int n = 0;
+ 
+     if (pb == NULL || pb == dpy->null_pb)
+@@ -89,15 +174,21 @@
+     pb->next = dpy->pool;
+     dpy->pool = pb;
+     dpy->npool++;
+-    if (dpy->npool <= POOL_MAX)
+-        return;
+-    for (pp = &dpy->pool; *pp != NULL && ++n < POOL_MAX; pp = &(*pp)->next)
+-        ;
+-    if (*pp != NULL && (*pp)->next != NULL) {
+-        struct ieg_pbuf *old = (*pp)->next;
+-        (*pp)->next = NULL;
++    /* keep the newest that fit the count and the pixels; give back the rest */
++    for (pp = &dpy->pool; *pp != NULL; pp = &(*pp)->next) {
++        long px = (long)(*pp)->w * (*pp)->h;
++        if (n + 1 > POOL_MAX || kept + px > pool_pixels())
++            break;
++        kept += px;
++        n++;
++    }
++    drop = *pp;
++    *pp = NULL;
++    while (drop != NULL) {
++        struct ieg_pbuf *next = drop->next;
+         dpy->npool--;
+-        pbuf_destroy(dpy, old);
++        pbuf_destroy(dpy, drop);
++        drop = next;
+     }
+ }
+ 
+@@ -157,7 +248,7 @@
      ieg_copy_to_texture(t);
      t->pb_newer = 0;
      t->tex_newer = 0;
@@ -124,7 +181,7 @@ more debug output, IRIX_EGL_DUMP).
  }
  
  /* Draw the texture into its pbuffer (GL is current on it). */
-@@ -166,7 +234,7 @@
+@@ -166,7 +257,7 @@
  {
      ieg_blit_texture(ctx, t);
      t->tex_newer = 0;
@@ -133,7 +190,7 @@ more debug output, IRIX_EGL_DUMP).
  }
  
  void
-@@ -217,6 +285,17 @@
+@@ -217,6 +308,17 @@
          resolve(ctx, old);
      if (!ieg_glx_bind(ctx->dpy, ctx->glx, d))
          return;
@@ -151,7 +208,7 @@ more debug output, IRIX_EGL_DUMP).
      ctx->drawable = d;
      ctx->target_tex = t;
      if (t != NULL && t->tex_newer)
-@@ -248,6 +327,8 @@
+@@ -248,6 +350,8 @@
              t->pb = ieg_pbuf_get(ctx->dpy, t->w, t->h);
              t->pb_newer = 0;
              t->tex_newer = t->defined > 1; /* it has pixels to carry over */
