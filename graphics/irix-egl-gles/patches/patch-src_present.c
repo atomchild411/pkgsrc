@@ -5,22 +5,31 @@ each use, on every thread), 861467a (window-capable GLX configs first, whole
 frames after a create or resize, more debug output), b8d3990 (copies reset the
 pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
 9368e9f (sync the window resize before copying the whole frame in).
+Also commit b319873 (viewport and scissor follow a context onto another drawable,
+more debug output, IRIX_EGL_DUMP).
 
 --- src/present.c.orig
 +++ src/present.c
-@@ -24,12 +24,19 @@
+@@ -18,18 +18,26 @@
+  * one: GPU to GPU. When the window is exposed (uncovered), a thread with its
+  * own X connection repaints it from the last frame, without the caller.
+  */
++#include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <EGL/egl.h>
  #include "state.h"
  #include "gen/api.h"
  
 -void ieg_glx_forget(struct ieg_display *dpy);
- 
++
 +#ifndef GL_POST_COLOR_MATRIX_RED_BIAS_SGI
 +#define GL_POST_COLOR_MATRIX_RED_BIAS_SGI 0x80B8
 +#endif
 +#ifndef GL_COLOR
 +#define GL_COLOR 0x1800
 +#endif
-+
+ 
  struct present {
      Window parent, child;
      int w, h;               /* child size = last frame size */
@@ -29,7 +38,7 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
      GLXDrawable src;        /* where the last frame is; None if gone */
      struct present *next;
  };
-@@ -45,7 +52,11 @@
+@@ -45,7 +53,11 @@
      char text[128];
  
      XGetErrorText(d, e->error_code, text, sizeof text);
@@ -42,7 +51,7 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
      return 0;
  }
  
-@@ -63,9 +74,13 @@
+@@ -63,9 +75,13 @@
  static void
  copy(struct ieg_display *dpy, GLXContext ctx, struct present *p, const int *rects, int n)
  {
@@ -56,7 +65,7 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
      if (!G.glXMakeCurrentReadSGI(dpy->x, p->child, p->src, ctx)) {
          ieg_once("present-current", "cannot read a pbuffer while drawing to a window here");
          ieg_glx_forget(dpy);
-@@ -74,6 +89,23 @@
+@@ -74,6 +90,23 @@
      ieg_glx_forget(dpy);
      G.glPushAttrib(GL_ENABLE_BIT | GL_COLOR_BUFFER_BIT | GL_PIXEL_MODE_BIT | GL_VIEWPORT_BIT | GL_TRANSFORM_BIT
          | GL_CURRENT_BIT | GL_SCISSOR_BIT | GL_STENCIL_BUFFER_BIT);
@@ -80,7 +89,46 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
      for (i = dpy->caps.units - 1; i >= 0; i--) {
          if (G.glActiveTextureARB != NULL && dpy->caps.units > 1)
              G.glActiveTextureARB(0x84C0 + i);
-@@ -136,6 +168,8 @@
+@@ -130,12 +163,47 @@
+     G.glFlush();
+ }
+ 
++/* IRIX_EGL_DUMP=dir: each whole frame presented is written as two PPMs,
++ * what the pbuffer holds and what the window shows after the copy, to
++ * tell a frame drawn wrong from one copied wrong. For debugging. */
++static void
++dump(struct ieg_display *dpy, struct present *p, const char *what, GLenum buf)
++{
++    static int n;
++    const char *dir = getenv("IRIX_EGL_DUMP");
++    char path[512];
++    unsigned char *px;
++    FILE *f;
++    int y;
++
++    if (dir == NULL || *dir == '\0')
++        return;
++    px = malloc((size_t)p->w * p->h * 3);
++    if (px == NULL)
++        return;
++    G.glFinish();
++    G.glPixelStorei(GL_PACK_ALIGNMENT, 1);
++    G.glReadBuffer(buf);
++    G.glReadPixels(0, 0, p->w, p->h, GL_RGB, GL_UNSIGNED_BYTE, px);
++    snprintf(path, sizeof path, "%s/present-%03d-%s-%dx%d.ppm", dir, n++ / 2, what, p->w, p->h);
++    if ((f = fopen(path, "wb")) != NULL) {
++        fprintf(f, "P6\n%d %d\n255\n", p->w, p->h);
++        for (y = p->h - 1; y >= 0; y--)
++            fwrite(px + (size_t)y * p->w * 3, 3, p->w, f);
++        fclose(f);
++        ieg_dbg(1, "dumped %s", path);
++    }
++    free(px);
++}
++
+ static void *
+ watch(void *arg)
+ {
      struct ieg_display *dpy = arg;
      XEvent ev;
  
@@ -89,7 +137,7 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
      for (;;) {
          struct present *p;
          int r[4];
-@@ -150,11 +184,36 @@
+@@ -150,11 +218,36 @@
          for (p = presents; p != NULL; p = p->next)
              if (p->child == ev.xexpose.window && p->src != None)
                  copy(dpy, dpy->root, p, r, 1);
@@ -126,7 +174,7 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
  static struct present *
  find(struct ieg_display *dpy, Window parent, int w, int h, int flip)
  {
-@@ -179,26 +238,35 @@
+@@ -179,26 +272,35 @@
          swa.colormap = XCreateColormap(dpy->x, RootWindow(dpy->x, dpy->screen), vi->visual, AllocNone);
          swa.border_pixel = 0;
          swa.background_pixmap = None;
@@ -164,7 +212,7 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
      }
      p->flip = flip;
      return p;
-@@ -225,7 +293,11 @@
+@@ -225,7 +327,21 @@
          return EGL_FALSE;
      }
      p->src = ctx->drawable;
@@ -172,7 +220,17 @@ pixel transfer state first), bba8de9 (the expose watcher gets a 1 MB stack) and
 +    /* A window just made or resized may hold nothing of the last frame (a
 +     * real server discards contents on resize when it must): the rects say
 +     * what changed since that frame, so the whole of this one goes in. */
++    ieg_dbg(2, "present: pbuffer %#lx %dx%d -> window %#lx, %s", (unsigned long)p->src, width, height,
++        (unsigned long)p->child, n_rects > 0 && rects != NULL && !p->whole ? "rects" : "whole");
 +    copy(dpy, ctx->glx, p, rects, n_rects > 0 && rects != NULL && !p->whole ? n_rects : 0);
++    if (p->whole && getenv("IRIX_EGL_DUMP") != NULL) {
++        /* current: drawing to the window, reading the pbuffer */
++        dump(dpy, p, "pbuffer", dpy->root_config->doublebuffer ? GL_BACK : GL_FRONT);
++        if (G.glXMakeCurrentReadSGI(dpy->x, p->child, p->child, ctx->glx)) {
++            dump(dpy, p, "window", GL_FRONT);
++        }
++        ieg_glx_forget(dpy);
++    }
 +    p->whole = 0;
      ieg_use(ctx);
      ieg_unlock();

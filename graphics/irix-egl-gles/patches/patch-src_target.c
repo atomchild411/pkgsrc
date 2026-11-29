@@ -4,14 +4,15 @@ From the author's repository, commits 1287c30 (release the root GL context after
 each use, on every thread), 861467a (window-capable GLX configs first, whole
 frames after a create or resize, more debug output) and a667998 (pbuffers start
 white and textures made without pixels start clear, not with old graphics memory).
+Also commit b319873 (viewport and scissor follow a context onto another drawable,
+more debug output, IRIX_EGL_DUMP).
 
 --- src/target.c.orig
 +++ src/target.c
-@@ -24,10 +24,55 @@
- #define POOL_MAX 8
+@@ -25,9 +25,54 @@
  
  void ieg_present_forget(GLXDrawable d);
-+
+ 
 +/* Pbuffers alive and their pixels: on a real board they come out of its
 + * own memory (the screen's and the X server's too). Logged at debug 1. */
 +static int live_pbufs;
@@ -51,7 +52,7 @@ white and textures made without pixels start clear, not with old graphics memory
 +        }
 +    return 0;
 +}
- 
++
  static void
  pbuf_destroy(struct ieg_display *dpy, struct ieg_pbuf *pb)
  {
@@ -63,7 +64,7 @@ white and textures made without pixels start clear, not with old graphics memory
      ieg_present_forget(pb->id);
      /* Not while anything is current on it. */
      ieg_glx_bind(dpy, dpy->root, dpy->null_pb->id);
-@@ -35,10 +80,29 @@
+@@ -35,11 +80,30 @@
          ieg_self()->ctx->drawable = None;
      G.glXDestroyGLXPbufferSGIX(dpy->x, pb->id);
      free(pb);
@@ -74,7 +75,7 @@ white and textures made without pixels start clear, not with old graphics memory
 +
  struct ieg_pbuf *
  ieg_pbuf_get(struct ieg_display *dpy, int w, int h)
-+{
+ {
 +    struct ieg_pbuf *pb = pbuf_get(dpy, w, h);
 +    int i;
 +
@@ -90,9 +91,10 @@ white and textures made without pixels start clear, not with old graphics memory
 +
 +static struct ieg_pbuf *
 +pbuf_get(struct ieg_display *dpy, int w, int h)
- {
++{
      struct ieg_pbuf **pp, *pb;
      GLXPbufferSGIX id;
+ 
 @@ -66,6 +130,7 @@
          id = ieg_make_pbuffer(dpy, w, h);
      }
@@ -113,3 +115,48 @@ white and textures made without pixels start clear, not with old graphics memory
      return pb;
  }
  
+@@ -157,7 +225,7 @@
+     ieg_copy_to_texture(t);
+     t->pb_newer = 0;
+     t->tex_newer = 0;
+-    ieg_dbg(3, "texture %u <- pbuffer %dx%d", t->gl, t->w, t->h);
++    ieg_dbg(2, "tex %u: <- pbuffer %#lx %dx%d", t->gl, (unsigned long)t->pb->id, t->w, t->h);
+ }
+ 
+ /* Draw the texture into its pbuffer (GL is current on it). */
+@@ -166,7 +234,7 @@
+ {
+     ieg_blit_texture(ctx, t);
+     t->tex_newer = 0;
+-    ieg_dbg(3, "pbuffer <- texture %u %dx%d", t->gl, t->w, t->h);
++    ieg_dbg(2, "tex %u: -> pbuffer %#lx %dx%d", t->gl, (unsigned long)t->pb->id, t->w, t->h);
+ }
+ 
+ void
+@@ -217,6 +285,17 @@
+         resolve(ctx, old);
+     if (!ieg_glx_bind(ctx->dpy, ctx->glx, d))
+         return;
++    if (ctx->drawable != d)
++        ieg_drawable_changed(ctx);
++    if (ieg_debug >= 2 && ctx->drawable != d) {
++        GLint vp[4], sc[4];
++        G.glGetIntegerv(GL_VIEWPORT, vp);
++        G.glGetIntegerv(GL_SCISSOR_BOX, sc);
++        ieg_dbg(2, "switch to %#lx: GL viewport %d,%d %dx%d scissor %d,%d %dx%d %s; cached viewport %dx%d scissor %d,%d %dx%d",
++            (unsigned long)d, vp[0], vp[1], vp[2], vp[3], sc[0], sc[1], sc[2], sc[3],
++            G.glIsEnabled(GL_SCISSOR_TEST) ? "on" : "off", ctx->viewport[2], ctx->viewport[3],
++            ctx->scissor[0], ctx->scissor[1], ctx->scissor[2], ctx->scissor[3]);
++    }
+     ctx->drawable = d;
+     ctx->target_tex = t;
+     if (t != NULL && t->tex_newer)
+@@ -248,6 +327,8 @@
+             t->pb = ieg_pbuf_get(ctx->dpy, t->w, t->h);
+             t->pb_newer = 0;
+             t->tex_newer = t->defined > 1; /* it has pixels to carry over */
++            ieg_dbg(2, "tex %u: drawn into via pbuffer %#lx %dx%d (carry over %d)", t->gl,
++                t->pb != NULL ? (unsigned long)t->pb->id : 0UL, t->w, t->h, t->tex_newer);
+         }
+         pb = t->pb;
+     } else {
