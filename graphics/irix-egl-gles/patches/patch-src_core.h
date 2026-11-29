@@ -8,19 +8,33 @@ Also commit b319873 (viewport and scissor follow a context onto another drawable
 more debug output, IRIX_EGL_DUMP).
 Also commit d21f00d (pbuffers from the configuration with the least
 accumulation, a pool budget in pixels).
+Also commits 9266e26 to eacdde5 (a VPro graphics memory budget, refused
+pbuffers come back as None, one GLX share list per thread, the root
+context never current, contexts kept while their share group lives).
 
 --- src/core.h.orig
 +++ src/core.h
-@@ -50,6 +50,8 @@
+@@ -50,6 +50,10 @@
  extern int ieg_debug; /* IRIX_EGL_DEBUG: 1 decisions, 2 calls */
  void ieg_log(const char *fmt, ...);             /* always, to stderr */
  void ieg_dbg(int level, const char *fmt, ...);  /* when ieg_debug >= level */
++/* Texels allocated in live textures (power-of-two sizes included), for the debug log. */
++extern long ieg_tex_texels;
 +struct ieg_ctx;
 +void ieg_drawable_changed(struct ieg_ctx *ctx); /* its viewport and scissor set again */
  void ieg_once(const char *key, const char *fmt, ...); /* once per key */
  void ieg_fail(const char *fmt, ...);            /* record why we cannot run */
  const char *ieg_failure(void);
-@@ -80,6 +82,7 @@
+@@ -71,6 +75,8 @@
+     int pbuffer_needs_current; /* context must be current to make a pbuffer */
+     int glx_current_per_thread; /* glXMakeCurrent is per thread, not per process */
+     double argb_matrix_ms, argb_cpu_ms; /* 256x256 upload timings */
++    long mem_budget;        /* bytes of graphics memory pbuffers and textures may hold; 0: no limit */
++    int pbuffer_bpp;        /* graphics memory a pbuffer pixel takes (an estimate) */
+ };
+ 
+ /* ---- EGL objects (egl.c) ---- */
+@@ -80,6 +86,7 @@
      GLXFBConfigSGIX fb;
      XVisualInfo *vi;        /* visual for windows, NULL if none */
      int r, g, b, a, depth, stencil, samples;
@@ -28,19 +42,21 @@ accumulation, a pool budget in pixels).
      int surface_type;       /* EGL_WINDOW_BIT | EGL_PBUFFER_BIT */
      int doublebuffer;
  };
-@@ -94,7 +97,10 @@
+@@ -93,8 +100,11 @@
+     int nconfigs;
      int platform;           /* EGL_PLATFORM_* it was asked for */
      void *libgl;            /* dlopen handle */
-     GLXContext root;        /* every context we make shares with this */
+-    GLXContext root;        /* every context we make shares with this */
 -    struct ieg_config *root_config;
++    GLXContext work;        /* the library's own: probing, and current while nothing else may be */
 +    struct ieg_config *root_config; /* every context and pbuffer is made from it */
 +    struct ieg_config *present_config; /* windows (present_to_window): has a visual */
-+    GLXContext present;     /* copies frames into windows when present_config is
-+                             * another configuration than root_config; else NULL */
++    GLXContext present;     /* copies frames into windows (present_config's, or root_config's
++                             * when there is none); outside the share group */
      Window boot_win;        /* unmapped; for pbuffer creation when a context
                               * must be current (the iris shim) */
      struct ieg_pbuf *null_pb; /* current while a context has no surface */
-@@ -139,6 +145,9 @@
+@@ -139,6 +149,9 @@
  
  /* Make `c` current in GLX on `d`, if it is not already. */
  int ieg_glx_bind(struct ieg_display *dpy, GLXContext c, GLXDrawable d);

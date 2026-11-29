@@ -8,10 +8,13 @@ Also commit b319873 (viewport and scissor follow a context onto another drawable
 more debug output, IRIX_EGL_DUMP).
 Also commit d21f00d (pbuffers from the configuration with the least
 accumulation, a pool budget in pixels).
+Also commits 9266e26 to eacdde5 (a VPro graphics memory budget, refused
+pbuffers come back as None, one GLX share list per thread, the root
+context never current, contexts kept while their share group lives).
 
 --- src/target.c.orig
 +++ src/target.c
-@@ -25,9 +25,54 @@
+@@ -25,21 +25,97 @@
  
  void ieg_present_forget(GLXDrawable d);
  
@@ -61,20 +64,33 @@ accumulation, a pool budget in pixels).
 +    fresh_drop(pb->id);
 +    live_pbufs--;
 +    live_pixels -= (long)pb->w * pb->h;
-+    ieg_dbg(1, "pbuffer -%#lx %dx%d: live %d (%ld kpx), pool %d", (unsigned long)pb->id, pb->w, pb->h,
-+        live_pbufs, live_pixels / 1000, dpy->npool);
++    ieg_dbg(1, "pbuffer -%#lx %dx%d: live %d (%ld kpx), pool %d, textures %ld ktexels", (unsigned long)pb->id,
++        pb->w, pb->h, live_pbufs, live_pixels / 1000, dpy->npool, ieg_tex_texels / 1000);
      ieg_present_forget(pb->id);
      /* Not while anything is current on it. */
-     ieg_glx_bind(dpy, dpy->root, dpy->null_pb->id);
-@@ -35,11 +80,30 @@
+-    ieg_glx_bind(dpy, dpy->root, dpy->null_pb->id);
++    ieg_glx_bind(dpy, dpy->work, dpy->null_pb->id);
+     if (ieg_self()->ctx != NULL && ieg_self()->ctx->drawable == pb->id)
          ieg_self()->ctx->drawable = None;
      G.glXDestroyGLXPbufferSGIX(dpy->x, pb->id);
      free(pb);
 +    ieg_root_release(dpy);
- }
- 
++}
++
 +static struct ieg_pbuf *pbuf_get(struct ieg_display *dpy, int w, int h);
 +
++/* Would a w x h pbuffer take the pbuffers and textures past the graphics
++ * memory budget (probe.c, memory_budget)? */
++static int
++over_budget(struct ieg_display *dpy, int w, int h)
++{
++    long bpp = dpy->caps.pbuffer_bpp;
++
++    if (dpy->caps.mem_budget <= 0)
++        return 0;
++    return (live_pixels + (long)w * h) * bpp + ieg_tex_texels * 4 > dpy->caps.mem_budget;
+ }
+ 
  struct ieg_pbuf *
  ieg_pbuf_get(struct ieg_display *dpy, int w, int h)
  {
@@ -97,23 +113,45 @@ accumulation, a pool budget in pixels).
      struct ieg_pbuf **pp, *pb;
      GLXPbufferSGIX id;
  
-@@ -66,6 +130,7 @@
+@@ -56,6 +132,20 @@
+             w, h, dpy->caps.pbuffer_max_w, dpy->caps.pbuffer_max_h);
+         return NULL;
+     }
++    while (over_budget(dpy, w, h) && dpy->pool != NULL) {
++        /* within the graphics memory budget: what the pool holds goes first */
++        pb = dpy->pool;
++        dpy->pool = pb->next;
++        dpy->npool--;
++        pbuf_destroy(dpy, pb);
++    }
++    if (over_budget(dpy, w, h)) {
++        ieg_dbg(1, "pbuffer %dx%d REFUSED: over the graphics memory budget (live %d, %ld kpx; textures %ld ktexels)",
++            w, h, live_pbufs, live_pixels / 1000, ieg_tex_texels / 1000);
++        ieg_once("budget", "graphics memory budget reached (%ld MB): a %dx%d render target is not made",
++            dpy->caps.mem_budget / 1048576L, w, h);
++        return NULL;
++    }
+     id = ieg_make_pbuffer(dpy, w, h);
+     while (id == None && dpy->pool != NULL) {
+         /* Out of pbuffer memory: give back what the pool holds. */
+@@ -66,6 +156,8 @@
          id = ieg_make_pbuffer(dpy, w, h);
      }
      if (id == None) {
-+        ieg_dbg(1, "pbuffer %dx%d FAILED: live %d (%ld kpx), pool %d", w, h, live_pbufs, live_pixels / 1000, dpy->npool);
++        ieg_dbg(1, "pbuffer %dx%d FAILED: live %d (%ld kpx), pool %d, textures %ld ktexels", w, h, live_pbufs,
++            live_pixels / 1000, dpy->npool, ieg_tex_texels / 1000);
          ieg_once("pbuffer-fail", "cannot create a %dx%d pbuffer (out of pbuffer memory?)", w, h);
          return NULL;
      }
-@@ -73,14 +138,34 @@
+@@ -73,14 +165,34 @@
      pb->id = id;
      pb->w = w;
      pb->h = h;
 -    ieg_dbg(2, "pbuffer %#lx %dx%d", (unsigned long)id, w, h);
 +    live_pbufs++;
 +    live_pixels += (long)w * h;
-+    ieg_dbg(1, "pbuffer +%#lx %dx%d: live %d (%ld kpx), pool %d", (unsigned long)id, w, h, live_pbufs,
-+        live_pixels / 1000, dpy->npool);
++    ieg_dbg(1, "pbuffer +%#lx %dx%d: live %d (%ld kpx), pool %d, textures %ld ktexels", (unsigned long)id, w, h,
++        live_pbufs, live_pixels / 1000, dpy->npool, ieg_tex_texels / 1000);
      return pb;
  }
  
@@ -142,7 +180,7 @@ accumulation, a pool budget in pixels).
      int n = 0;
  
      if (pb == NULL || pb == dpy->null_pb)
-@@ -89,15 +174,21 @@
+@@ -89,15 +201,21 @@
      pb->next = dpy->pool;
      dpy->pool = pb;
      dpy->npool++;
@@ -172,7 +210,12 @@ accumulation, a pool budget in pixels).
      }
  }
  
-@@ -157,7 +248,7 @@
+@@ -153,11 +271,12 @@
+     ieg_glx_bind(ctx->dpy, ctx->glx, t->pb->id);
+     ctx->drawable = t->pb->id;
+     ctx->target_tex = t;
++    ieg_tex_owned(ctx, t);
+     ieg_bind_gl_texture(ctx, 0, t->gl);
      ieg_copy_to_texture(t);
      t->pb_newer = 0;
      t->tex_newer = 0;
@@ -181,7 +224,7 @@ accumulation, a pool budget in pixels).
  }
  
  /* Draw the texture into its pbuffer (GL is current on it). */
-@@ -166,7 +257,7 @@
+@@ -166,7 +285,7 @@
  {
      ieg_blit_texture(ctx, t);
      t->tex_newer = 0;
@@ -190,7 +233,7 @@ accumulation, a pool budget in pixels).
  }
  
  void
-@@ -217,6 +308,17 @@
+@@ -217,6 +336,17 @@
          resolve(ctx, old);
      if (!ieg_glx_bind(ctx->dpy, ctx->glx, d))
          return;
@@ -208,7 +251,7 @@ accumulation, a pool budget in pixels).
      ctx->drawable = d;
      ctx->target_tex = t;
      if (t != NULL && t->tex_newer)
-@@ -248,6 +350,8 @@
+@@ -248,6 +378,8 @@
              t->pb = ieg_pbuf_get(ctx->dpy, t->w, t->h);
              t->pb_newer = 0;
              t->tex_newer = t->defined > 1; /* it has pixels to carry over */

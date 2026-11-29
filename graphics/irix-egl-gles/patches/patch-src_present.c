@@ -9,6 +9,9 @@ Also commit b319873 (viewport and scissor follow a context onto another drawable
 more debug output, IRIX_EGL_DUMP).
 Also commit d21f00d (pbuffers from the configuration with the least
 accumulation, a pool budget in pixels).
+Also commits 9266e26 to eacdde5 (a VPro graphics memory budget, refused
+pbuffers come back as None, one GLX share list per thread, the root
+context never current, contexts kept while their share group lives).
 
 --- src/present.c.orig
 +++ src/present.c
@@ -161,12 +164,14 @@ accumulation, a pool budget in pixels).
      for (;;) {
          struct present *p;
          int r[4];
-@@ -150,17 +226,42 @@
+@@ -149,18 +225,43 @@
+         ieg_lock();
          for (p = presents; p != NULL; p = p->next)
              if (p->child == ev.xexpose.window && p->src != None)
-                 copy(dpy, dpy->root, p, r, 1);
-+        /* not current here between exposes: the root context is every thread's */
-+        if (G.glXGetCurrentContext() == dpy->root) {
+-                copy(dpy, dpy->root, p, r, 1);
++                copy(dpy, dpy->present, p, r, 1);
++        /* not current here between exposes: the present context is every thread's */
++        if (G.glXGetCurrentContext() == dpy->present) {
 +            G.glXMakeCurrent(dpy->x, None, NULL);
 +            ieg_glx_forget(dpy);
 +        }
