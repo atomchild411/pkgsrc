@@ -47,7 +47,10 @@ PKGNAME=	clang-irix-${CLANG_IRIX_VERSION}
 # 5750ce058a).
 # nb51: CLOCK_MONOTONIC from the 64-bit cycle counter where IRIX has one
 # (Octane, Origin, Fuel, Tezro...), else times() (iris/main ba99d0b5b6).
-PKGREVISION=	50
+# nb52: the native clang, lld and llvm tools are built again from a clean
+# build directory with round 57's toolchain: nb51's were still linked by
+# round 56's, with its clock (iris/main ba99d0b5b6).
+PKGREVISION=	51
 CATEGORIES=	lang
 MASTER_SITES=	# none: see do-fetch
 DIST_SUBDIR=	clang-irix
