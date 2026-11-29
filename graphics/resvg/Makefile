@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2025/07/03 13:32:29 wiz Exp $
 
 DISTNAME=	resvg-0.45.1
+PKGREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=linebender/}
 EXTRACT_SUFX=	.tar.xz

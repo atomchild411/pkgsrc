@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.52 2026/08/26 10:19:08 adam Exp $
 
 DISTNAME=	mosh-1.4.0
-PKGREVISION=	12
+PKGREVISION=	13
 CATEGORIES=	net
 MASTER_SITES=	https://mosh.org/
 

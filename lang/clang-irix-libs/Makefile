@@ -10,7 +10,9 @@ PKGNAME=	clang-irix-libs-${CLANG_IRIX_VERSION}
 # nb28: named std::locales work on IRIX (iris/main 2e552b1a89).
 # nb30: the runtimes are linked with lazy-binding stubs (iris/main
 # 5750ce058a).
-PKGREVISION=	29
+# nb31: libc++'s steady_clock reads the 64-bit cycle counter where IRIX
+# has one (iris/main ba99d0b5b6).
+PKGREVISION=	30
 CATEGORIES=	lang
 MAINTAINER=	pkgsrc-users@NetBSD.org
 HOMEPAGE=	https://libcxx.llvm.org/

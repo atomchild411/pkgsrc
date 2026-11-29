@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.13 2025/06/12 11:50:29 hauke Exp $
 
 DISTNAME=	mbuffer-20250429
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	misc
 MASTER_SITES=	http://www.maier-komor.de/software/mbuffer/
 EXTRACT_SUFX=	.tgz

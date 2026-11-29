@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.10 2025/05/17 19:16:59 zafer Exp $
 
 DISTNAME=	miniupnpc-2.2.4
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	http://miniupnp.free.fr/files/
 

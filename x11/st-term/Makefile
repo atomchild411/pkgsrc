@@ -2,6 +2,7 @@
 
 DISTNAME=	st-0.9.3
 PKGNAME=	${DISTNAME:S/-/-term-/}
+PKGREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	https://dl.suckless.org/st/
 

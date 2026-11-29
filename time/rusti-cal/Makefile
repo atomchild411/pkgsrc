@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.4 2023/02/21 13:30:55 pin Exp $
 
 DISTNAME=	rusti-cal-1.1.0
+PKGREVISION=	1
 CATEGORIES=	time
 MASTER_SITES=	${MASTER_SITE_GITHUB:=arthurhenrique/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.138 2026/05/14 16:41:41 ryoon Exp $
 
 DISTNAME=		xine-ui-0.99.14
-PKGREVISION=		4
+PKGREVISION=		5
 CATEGORIES=		multimedia
 MASTER_SITES=		${MASTER_SITE_SOURCEFORGE:=xine/}
 EXTRACT_SUFX=		.tar.xz

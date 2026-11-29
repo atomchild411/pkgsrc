@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.22 2026/08/06 13:22:24 pin Exp $
 
 DISTNAME=	tailspin-7.0.0
+PKGREVISION=	1
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=bensadeh/}
 

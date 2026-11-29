@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.20 2026/06/02 11:06:03 pin Exp $
 
 DISTNAME=	parallel-disk-usage-0.24.0
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_GITHUB:=KSXGitHub/}
 

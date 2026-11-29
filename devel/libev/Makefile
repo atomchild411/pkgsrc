@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.25 2023/07/31 09:13:58 tnn Exp $
 
 DISTNAME=	libev-4.33
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	http://dist.schmorp.de/libev/Attic/
 

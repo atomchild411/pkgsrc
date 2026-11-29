@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.2 2026/06/02 11:08:04 pin Exp $
 
 DISTNAME=	pingy-0.1.10
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://static.crates.io/crates/pingy/
 EXTRACT_SUFX=	.crate

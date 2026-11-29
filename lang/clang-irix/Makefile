@@ -45,7 +45,9 @@ PKGNAME=	clang-irix-${CLANG_IRIX_VERSION}
 # nb50: lld writes IRIX lazy binding (.MIPS.stubs and .msym), as SGI's
 # ld does; -z now turns it off (iris/main ea84c72166, 670548fac8,
 # 5750ce058a).
-PKGREVISION=	49
+# nb51: CLOCK_MONOTONIC from the 64-bit cycle counter where IRIX has one
+# (Octane, Origin, Fuel, Tezro...), else times() (iris/main ba99d0b5b6).
+PKGREVISION=	50
 CATEGORIES=	lang
 MASTER_SITES=	# none: see do-fetch
 DIST_SUBDIR=	clang-irix

@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.2 2025/04/24 14:14:06 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 2
 .include "../../games/xonotic/Makefile.common"
 
 PKGNAME=	${DISTNAME:S/xonotic-/xonotic-dedicated-/1}

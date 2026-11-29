@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.12 2026/06/05 12:15:14 ktnb Exp $
 
 DISTNAME=	toxcore-0.2.23
+PKGREVISION=	1
 CATEGORIES=	chat
 MASTER_SITES=	${MASTER_SITE_GITHUB:=TokTok/}
 GITHUB_PROJECT=	c-toxcore

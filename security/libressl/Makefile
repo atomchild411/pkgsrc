@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.20 2025/05/13 13:17:05 schmonz Exp $
 
 DISTNAME=	libressl-4.1.0
+PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_OPENBSD:=LibreSSL/}
 

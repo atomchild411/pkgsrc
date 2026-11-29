@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2026/07/22 13:34:30 adam Exp $
 
 DISTNAME=	cargo-machete-0.9.2
+PKGREVISION=	1
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=bnjbvr/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

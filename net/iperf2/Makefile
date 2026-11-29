@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.8 2024/05/14 16:07:51 gdt Exp $
 
 DISTNAME=	iperf-2.1.9
+PKGREVISION=	1
 CATEGORIES=	net benchmarks
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=iperf2/}
 

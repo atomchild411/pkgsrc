@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.17 2026/08/03 18:10:26 wiz Exp $
 
-PKGREVISION= 1
+PKGREVISION= 2
 .include "Makefile.common"
 
 COMMENT=	JpegXL reference codec

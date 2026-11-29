@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.32 2023/08/14 05:25:14 wiz Exp $
 
-PKGREVISION= 3
+PKGREVISION= 4
 .include "../../sysutils/collectd/Makefile.common"
 
 COMMENT=	Statistics collection daemon base

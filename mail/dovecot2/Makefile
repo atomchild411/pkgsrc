@@ -3,7 +3,7 @@
 .include "../../mail/dovecot2/Makefile.common"
 USE_TOOLS+=		bash:run	# scripts run with bash (see install-irix-bash)
 
-PKGREVISION=	2
+PKGREVISION=	3
 
 RCD_SCRIPTS=		dovecot
 SMF_NAME=		dovecot

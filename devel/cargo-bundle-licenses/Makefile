@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.2 2025/10/27 12:01:13 pin Exp $
 
 DISTNAME=	cargo-bundle-licenses-4.2.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=sstadick/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

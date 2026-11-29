@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.16 2025/05/30 21:36:26 tnn Exp $
 
 DISTNAME=	geckodriver-0.36.0
+PKGREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mozilla/}
 GITHUB_PROJECT=	geckodriver

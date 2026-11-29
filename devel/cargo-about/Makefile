@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.17 2026/08/19 11:07:44 pin Exp $
 
 DISTNAME=	cargo-about-0.9.2
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=EmbarkStudios/}
 

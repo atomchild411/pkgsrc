@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.140.2.1 2026/11/20 13:48:06 maya Exp $
 
 DISTNAME=	nsd-4.15.3
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	http://www.nlnetlabs.nl/downloads/nsd/
 

@@ -2,7 +2,7 @@
 
 DISTNAME=	2024-03-21
 PKGNAME=	smake-1.7
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	devel
 MASTER_SITES=	https://codeberg.org/schilytools/schilytools/archive/
 DIST_SUBDIR=	schilytools

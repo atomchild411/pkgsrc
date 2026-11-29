@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2023/08/12 17:07:22 pin Exp $
 
 DISTNAME=	quarto-0.2.0
+PKGREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	https://static.crates.io/crates/quarto/
 EXTRACT_SUFX=	.crate

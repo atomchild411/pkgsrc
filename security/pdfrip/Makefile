@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2026/07/22 16:14:38 ryoon Exp $
 
 DISTNAME=	pdfrip-3.0.0
+PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mufeedvh/}
 GITHUB_PROJECT=	pdfrip

@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.51 2026/05/14 16:41:43 ryoon Exp $
 
 DISTNAME=	freeDiameter-1.6.0
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=freeDiameter/}
 

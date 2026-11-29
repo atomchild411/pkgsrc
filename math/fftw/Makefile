@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.82 2026/04/23 08:42:39 adam Exp $
 
 COMMENT=	Fast C routines to compute DFTs (single and double precision)
+PKGREVISION=	1
 
 SUPERSEDES=	fftwf-[0-9]*
 CONFLICTS+=	fftwf-[0-9]*

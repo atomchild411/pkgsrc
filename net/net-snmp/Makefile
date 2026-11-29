@@ -1,5 +1,6 @@
 # $NetBSD: Makefile,v 1.148.2.1 2026/10/01 18:53:04 bsiegert Exp $
 
+PKGREVISION= 1
 .include "Makefile.common"
 
 CATEGORIES=	net

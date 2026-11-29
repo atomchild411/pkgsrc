@@ -2,6 +2,7 @@
 
 DISTNAME=	leangz-0.1.20
 PKGNAME=	${DISTNAME:S/leangz/leantar/}
+PKGREVISION=	1
 CATEGORIES=	math devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=digama0/}
 GITHUB_PROJECT=	leangz

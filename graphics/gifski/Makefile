@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.20 2025/12/22 06:08:09 adam Exp $
 
 DISTNAME=	gifski-1.34.0
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=ImageOptim/}
 

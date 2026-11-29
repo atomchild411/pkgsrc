@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.12 2026/02/20 08:45:13 pin Exp $
 
 DISTNAME=	cobalt-0.20.4
+PKGREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	${MASTER_SITE_GITHUB:=cobalt-org/}
 GITHUB_PROJECT=	cobalt.rs

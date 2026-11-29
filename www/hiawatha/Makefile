@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.56 2026/05/01 19:28:09 hauke Exp $
 
 PKGNAME=	hiawatha-${PKGVER}
+PKGREVISION=	1
 DISTNAME=	hiawatha-v${PKGVER}
 PKGVER=		12.1
 CATEGORIES=	www

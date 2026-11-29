@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.197.2.2 2026/11/19 14:04:50 maya Exp $
 
 DISTNAME=	nginx-1.30.7
+PKGREVISION=	1
 CATEGORIES=	www
 MASTER_SITES=	https://nginx.org/download/
 DISTFILES=	${DEFAULT_DISTFILES}

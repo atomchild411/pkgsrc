@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.41 2026/07/24 18:20:09 wiz Exp $
 
 DISTNAME=		lowdown-3.1.1
+PKGREVISION=		1
 CATEGORIES=		textproc
 MASTER_SITES=		${MASTER_SITE_GITHUB:=kristapsdz/}
 GITHUB_TAG=		refs/tags/VERSION_${PKGVERSION_NOREV:S/./_/g}

@@ -2,6 +2,7 @@
 
 DISTNAME=	libcdio-paranoia-10.2+2.0.2
 PKGNAME=	libcdio-paranoia-2.0.2
+PKGREVISION=	1
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=libcdio/}
 GITHUB_RELEASE=	release-10.2+2.0.2

@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.12 2026/05/22 11:17:09 wiz Exp $
 
 DISTNAME=	greed-5.2
+PKGREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	http://www.catb.org/~esr/greed/
 

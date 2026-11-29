@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.22 2026/02/09 07:17:27 wiz Exp $
 
 DISTNAME=	spiped-1.6.4
+PKGREVISION=	1
 CATEGORIES=	security net
 MASTER_SITES=	https://www.tarsnap.com/spiped/
 EXTRACT_SUFX=	.tgz

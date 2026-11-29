@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.13 2025/05/01 13:07:13 pin Exp $
 
 DISTNAME=	diffsitter-0.9.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=afnanenayet/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

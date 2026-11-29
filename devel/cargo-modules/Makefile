@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.44 2026/08/06 13:10:17 pin Exp $
 
 DISTNAME=	cargo-modules-0.27.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=regexident/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

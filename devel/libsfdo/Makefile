@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2026/04/14 09:49:28 kikadf Exp $
 
 DISTNAME=		libsfdo-0.1.4
+PKGREVISION=		1
 CATEGORIES=		devel
 MASTER_SITE_GITLAB=	https://gitlab.freedesktop.org/
 MASTER_SITES=		${MASTER_SITE_GITLAB:=vyivel/}

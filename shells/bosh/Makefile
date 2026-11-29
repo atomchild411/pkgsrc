@@ -2,6 +2,7 @@
 
 DISTNAME=	2023-01-12
 PKGNAME=	bosh-20230112
+PKGREVISION=	1
 CATEGORIES=	shells
 MASTER_SITES=	https://codeberg.org/schilytools/schilytools/archive/
 DIST_SUBDIR=	schilytools

@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.13 2025/07/26 22:11:18 wiz Exp $
 
 DISTNAME=	scrypt-1.3.3
+PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://www.tarsnap.com/scrypt/
 EXTRACT_SUFX=	.tgz

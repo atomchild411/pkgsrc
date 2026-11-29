@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.6 2025/08/20 11:35:08 wiz Exp $
 
 DISTNAME=	qore-zmq-module-1.0.2
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=qorelanguage/module-zmq/releases/download/v${PKGVERSION_NOREV}/}
 EXTRACT_SUFX=	.tar.bz2

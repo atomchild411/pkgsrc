@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2021/05/16 10:14:09 nia Exp $
 
 PKGNAME=	${DISTNAME:S/fftw-/fftw-long-/1}
+PKGREVISION=	1
 
 COMMENT=	Fast C routines to compute DFTs (long double precision)
 

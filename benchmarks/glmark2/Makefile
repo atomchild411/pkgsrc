@@ -3,7 +3,7 @@
 DISTNAME=	glmark2-2023.01
 CATEGORIES=	benchmarks
 MASTER_SITES=	${MASTER_SITE_GITHUB:=glmark2/}
-PKGREVISION=	4
+PKGREVISION=	5
 
 MAINTAINER=	prlw1@cam.ac.uk
 HOMEPAGE=	https://github.com/glmark2/glmark2

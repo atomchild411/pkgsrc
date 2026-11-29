@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.25 2026/08/11 23:38:32 gdt Exp $
 
 DISTNAME=		rtl-sdr-2.0.3
+PKGREVISION=		1
 CATEGORIES=		ham
 MASTER_SITES=		${MASTER_SITE_GITHUB:=osmocom/}
 GITHUB_TAG=		refs/tags/v${PKGVERSION_NOREV}

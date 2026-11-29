@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.37 2026/07/14 11:18:27 pin Exp $
 
 DISTNAME=	tui-journal-0.17.0
+PKGREVISION=	1
 CATEGORIES=	misc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=ammarabouzor/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

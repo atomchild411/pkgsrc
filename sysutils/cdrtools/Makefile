@@ -2,7 +2,7 @@
 
 DISTNAME=	2024-03-21
 PKGNAME=	cdrtools-3.02a10
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	sysutils
 MASTER_SITES=	https://codeberg.org/schilytools/schilytools/archive/
 DIST_SUBDIR=	schilytools

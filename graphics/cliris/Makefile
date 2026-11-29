@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2022/08/31 20:29:32 pin Exp $
 
 DISTNAME=	cliris-0.2.0
+PKGREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=Kaesebrot84/}
 GITHUB_PROJECT=	iris

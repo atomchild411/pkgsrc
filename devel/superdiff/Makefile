@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.4 2023/03/03 14:26:04 pin Exp $
 
 DISTNAME=	superdiff-2.2.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=cheukyin699/}
 

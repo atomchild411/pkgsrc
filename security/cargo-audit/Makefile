@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.18 2026/06/06 04:57:20 adam Exp $
 
 DISTNAME=	cargo-audit-0.22.2
+PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_GITHUB:=rustsec/}
 GITHUB_TAG=	cargo-audit/v${PKGVERSION_NOREV}

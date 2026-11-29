@@ -2,7 +2,7 @@
 
 DISTNAME=	pgp50i-unix-src
 PKGNAME=	pgp5-5.0i
-PKGREVISION=	11
+PKGREVISION=	12
 CATEGORIES=	security
 #MASTER_SITES=	ftp://ftp.pgpi.com/pub/pgp/5.0/unix/
 

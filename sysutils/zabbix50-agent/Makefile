@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.34 2026/05/14 16:42:12 ryoon Exp $
 
-PKGREVISION= 11
+PKGREVISION= 12
 .include "../../sysutils/zabbix50-server/Makefile.common"
 
 PKGNAME=	${DISTNAME:S/-/-agent-/}

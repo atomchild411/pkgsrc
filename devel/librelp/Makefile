@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.28 2026/05/14 16:40:45 ryoon Exp $
 
 DISTNAME=	librelp-1.2.16
-PKGREVISION=	19
+PKGREVISION=	20
 CATEGORIES=	devel
 MASTER_SITES=	http://download.rsyslog.com/librelp/
 

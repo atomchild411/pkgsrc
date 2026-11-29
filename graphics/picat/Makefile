@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2022/02/22 10:11:01 pin Exp $
 
 DISTNAME=	picat-0.1.0
+PKGREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=SimonPersson/}
 

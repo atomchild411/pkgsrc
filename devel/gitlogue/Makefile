@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.3 2026/09/07 07:11:29 pin Exp $
 
 DISTNAME=	gitlogue-0.11.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=unhappychoice/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

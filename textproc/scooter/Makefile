@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.11 2026/04/25 19:08:02 pin Exp $
 
 DISTNAME=	scooter-0.9.1
+PKGREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=thomasschafer/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

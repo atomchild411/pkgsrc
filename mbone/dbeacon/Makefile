@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.10 2025/12/04 12:57:54 wiz Exp $
 
 DISTNAME=	dbeacon-0.3.9.1
-PKGREVISION=	5
+PKGREVISION=	6
 CATEGORIES=	mbone
 #MASTER_SITES=	http://fivebits.net/files/dbeacon/
 

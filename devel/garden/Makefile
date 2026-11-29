@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.29 2026/08/11 13:12:57 pin Exp $
 
 DISTNAME=	garden-2.6.2
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITLAB:=garden-rs/garden/-/archive/v2.6.2/}
 

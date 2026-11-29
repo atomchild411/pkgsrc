@@ -1,5 +1,6 @@
 # $NetBSD: Makefile,v 1.109.2.1 2026/11/19 19:48:06 maya Exp $
 
+PKGREVISION= 1
 .include "cargo-depends.mk"
 .include "Makefile.common"
 

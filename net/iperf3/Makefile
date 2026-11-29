@@ -2,6 +2,7 @@
 
 DISTNAME=	iperf-3.21
 PKGNAME=	${DISTNAME:S/iperf/iperf3/}
+PKGREVISION=	1
 CATEGORIES=	net benchmarks
 MASTER_SITES=	https://downloads.es.net/pub/iperf/
 

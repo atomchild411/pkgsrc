@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2026/08/17 14:16:48 wiz Exp $
 
 DISTNAME=	mergiraf-0.19.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	-https://codeberg.org/mergiraf/mergiraf/archive/v${PKGVERSION_NOREV}.tar.gz
 

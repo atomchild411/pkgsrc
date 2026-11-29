@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.15 2026/06/30 06:55:29 adam Exp $
 
 DISTNAME=	lziprecover-1.26
+PKGREVISION=	1
 CATEGORIES=	archivers
 MASTER_SITES=	https://download.savannah.gnu.org/releases/lzip/lziprecover/
 

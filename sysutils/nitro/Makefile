@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.2 2025/10/29 05:03:47 imil Exp $
 
 DISTNAME=	nitro-${VERSION}
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_GITHUB:=leahneukirchen/}
 VERSION=	0.5

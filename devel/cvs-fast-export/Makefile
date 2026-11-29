@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.19 2023/08/14 05:24:05 wiz Exp $
 
 DISTNAME=	cvs-fast-export-1.44
-PKGREVISION=	4
+PKGREVISION=	5
 CATEGORIES=	devel
 MASTER_SITES=	http://www.catb.org/~esr/cvs-fast-export/
 

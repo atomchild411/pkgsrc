@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.7 2026/03/04 14:58:02 pin Exp $
 
 DISTNAME=	cocogitto-7.0.0
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=cocogitto/}
 

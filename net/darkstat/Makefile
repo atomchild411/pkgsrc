@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.20 2026/02/15 13:58:07 wiz Exp $
 
 DISTNAME=		darkstat-3.0.722
+PKGREVISION=		1
 CATEGORIES=		net
 MASTER_SITES=		${MASTER_SITE_GITHUB:=emikulic/}
 

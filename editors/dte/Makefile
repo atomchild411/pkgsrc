@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.7 2026/03/17 15:39:51 nia Exp $
 
 DISTNAME=	dte-1.11.1
+PKGREVISION=	1
 CATEGORIES=	editors
 MASTER_SITES=	https://craigbarnes.gitlab.io/dist/dte/
 

@@ -2,7 +2,7 @@
 
 DISTNAME=	pa_stable_v190700_20210406
 PKGNAME=	${DISTNAME:S/^pa_stable_v/portaudio-/1:S/_/./g}
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	audio
 MASTER_SITES=	https://files.portaudio.com/archives/
 EXTRACT_SUFX=	.tgz

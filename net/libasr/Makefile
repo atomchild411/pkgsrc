@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.9 2025/09/13 16:16:21 vins Exp $
 
 DISTNAME=	libasr-20250910
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	ftp://ftp.NetBSD.org/pub/NetBSD/misc/vins/dists/
 EXTRACT_SUFX=	.tar.xz

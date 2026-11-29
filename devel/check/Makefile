@@ -2,6 +2,7 @@
 #
 
 DISTNAME=	check-0.15.2
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=libcheck/}
 

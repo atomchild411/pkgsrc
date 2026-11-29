@@ -2,6 +2,7 @@
 
 DISTNAME=	xtrace_1.4.0.orig
 PKGNAME=	${DISTNAME:S/_/-/:S/.orig//}
+PKGREVISION=	1
 CATEGORIES=	x11
 MASTER_SITES=	${MASTER_SITE_DEBIAN:=pool/main/x/xtrace/}
 EXTRACT_SUFX=	.tar.xz

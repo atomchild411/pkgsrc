@@ -2,6 +2,7 @@
 
 DISTNAME=	master
 PKGNAME=	libcurvecpr-20130806
+PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	https://github.com/impl/libcurvecpr/archive/
 EXTRACT_SUFX=	.zip

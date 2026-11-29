@@ -11,7 +11,7 @@
 USE_EXPLICIT_LIBDEPS=	no
 
 DISTNAME=	asterisk-19.8.1
-PKGREVISION=	21
+PKGREVISION=	22
 CATEGORIES=	comms net audio
 MASTER_SITES=	https://downloads.asterisk.org/pub/telephony/asterisk/
 MASTER_SITES+=	https://downloads.asterisk.org/pub/telephony/asterisk/old-releases/

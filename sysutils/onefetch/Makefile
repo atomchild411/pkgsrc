@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.43 2026/08/31 08:41:54 pin Exp $
 
 DISTNAME=	onefetch-2.28.1
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_GITHUB:=o2sh/}
 

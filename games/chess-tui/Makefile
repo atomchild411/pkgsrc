@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.15 2026/05/21 11:34:59 pin Exp $
 
 DISTNAME=	chess-tui-2.7.1
+PKGREVISION=	1
 CATEGORIES=	games
 MASTER_SITES=	${MASTER_SITE_GITHUB:=thomas-mauran/}
 

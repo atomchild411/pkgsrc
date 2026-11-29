@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.44 2024/05/26 07:05:45 adam Exp $
 
 DISTNAME=	diffutils-3.10
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GNU:=diffutils/}
 EXTRACT_SUFX=	.tar.xz

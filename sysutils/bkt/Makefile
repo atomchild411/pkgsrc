@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.12 2025/11/25 06:59:31 wiz Exp $
 
 DISTNAME=	bkt-0.8.2
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_GITHUB:=dimo414/}
 

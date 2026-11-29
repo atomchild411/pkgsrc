@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.53 2026/03/28 08:53:53 tnn Exp $
 
 DISTNAME=	scrot-2.0.0
+PKGREVISION=	1
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_GITHUB:=resurrecting-open-source-projects/}
 GITHUB_RELEASE=	${PKGVERSION_NOREV}

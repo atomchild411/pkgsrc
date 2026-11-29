@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.294.2.2 2026/10/12 01:16:43 maya Exp $
 
 DISTNAME=		openssh-10.6p1
+PKGREVISION=		1
 CATEGORIES=		security
 MASTER_SITES=		${MASTER_SITE_OPENBSD:=OpenSSH/portable/}
 

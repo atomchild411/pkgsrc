@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.103 2026/04/20 18:14:07 adam Exp $
 
 DISTNAME=	imlib2-1.12.5
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	graphics
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=enlightenment/}
 EXTRACT_SUFX=	.tar.xz

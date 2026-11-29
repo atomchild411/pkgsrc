@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.309.2.1 2026/10/21 00:39:16 maya Exp $
 
 .include "Makefile.common"
-PKGREVISION=	2
+PKGREVISION=	3
 
 # Cross builds: configure looks for <prefix>/lib/pkgconfig/openssl.pc, then
 # <prefix>/include/openssl/ssl.h, on the build machine, where the target

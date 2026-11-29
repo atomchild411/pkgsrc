@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.56 2026/09/08 10:41:07 drixter Exp $
 
 DISTNAME=	dnsdist-2.1.2
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://downloads.powerdns.com/releases/
 EXTRACT_SUFX=	.tar.xz

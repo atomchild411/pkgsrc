@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.5 2025/12/30 19:03:33 pin Exp $
 
 DISTNAME=	clicsv-1.1.0
+PKGREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	https://static.crates.io/crates/clicsv/
 EXTRACT_SUFX=	.crate

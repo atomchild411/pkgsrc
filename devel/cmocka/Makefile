@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.15 2026/06/11 07:20:58 wiz Exp $
 
 DISTNAME=	cmocka-2.0.2
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://cmocka.org/files/${PKGVERSION_NOREV:R}/
 EXTRACT_SUFX=	.tar.xz

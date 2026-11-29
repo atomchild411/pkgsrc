@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.69 2026/05/14 16:40:57 ryoon Exp $
 
 PKGNAME=	${DISTNAME:S/-/-share-/}
-PKGREVISION=	19
+PKGREVISION=	20
 COMMENT=	Machine independent files for Freeciv
 
 .include "../../games/freeciv-share/Makefile.common"

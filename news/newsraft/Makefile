@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.33 2026/09/01 19:32:34 ktnb Exp $
 
 DISTNAME=	newsraft-0.37
-PKGREVISION=	1
+PKGREVISION=	2
 CATEGORIES=	news
 MASTER_SITES=	${MASTER_SITE_CODEBERG:=newsraft/newsraft/archive/}
 

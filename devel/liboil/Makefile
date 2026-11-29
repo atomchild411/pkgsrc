@@ -2,6 +2,7 @@
 #
 
 DISTNAME=	liboil-0.3.17
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://liboil.freedesktop.org/download/
 

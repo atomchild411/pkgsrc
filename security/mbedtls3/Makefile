@@ -2,6 +2,7 @@
 
 DISTNAME=	mbedtls-3.6.3
 PKGNAME=	${DISTNAME:S/mbedtls/mbedtls3/}
+PKGREVISION=	1
 CATEGORIES=	security
 MASTER_SITES=	${MASTER_SITE_GITHUB:=Mbed-TLS/mbedtls/releases/download/mbedtls-${PKGVERSION_NOREV}/}
 EXTRACT_SUFX=	.tar.bz2

@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.29 2019/10/06 12:52:20 nia Exp $
 
 DISTNAME=	maradns-2.0.17
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	https://maradns.samiam.org/download/2.0/${PKGVERSION_NOREV}/
 EXTRACT_SUFX=	.tar.bz2

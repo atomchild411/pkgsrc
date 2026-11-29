@@ -2,6 +2,7 @@
 
 DISTNAME=	rw-portable-1.0
 PKGNAME=	${DISTNAME:S/-portable//}
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://sortix.org/rw/release/
 

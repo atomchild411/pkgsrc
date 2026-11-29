@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.12 2026/09/06 13:59:09 pin Exp $
 
 DISTNAME=	gping-1.21.0
+PKGREVISION=	1
 CATEGORIES=	net
 MASTER_SITES=	${MASTER_SITE_GITHUB:=orf/}
 GITHUB_TAG=	refs/tags/gping-v${PKGVERSION_NOREV}

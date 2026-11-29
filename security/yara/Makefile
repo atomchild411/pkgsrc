@@ -1,5 +1,6 @@
 # $NetBSD: Makefile,v 1.18 2026/09/07 10:55:39 adam Exp $
 
+PKGREVISION= 1
 .include "../../security/yara/Makefile.common"
 
 DISTNAME=	yara-${YARA_VERSION}

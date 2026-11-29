@@ -3,6 +3,7 @@
 FBNEO_TAG=	98e3e5eba0f45cce06c11cc7f9065ddb23ece3e1
 DISTNAME=	FBNeo-${FBNEO_TAG}
 PKGNAME=	libretro-fbneo-20230524
+PKGREVISION=	1
 CATEGORIES=	emulators
 GITHUB_PROJECT=	FBNeo
 MASTER_SITES=	https://git.libretro.com/libretro/FBNeo/-/archive/${FBNEO_TAG}/

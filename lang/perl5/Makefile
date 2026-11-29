@@ -3,7 +3,7 @@
 .include "license.mk"
 .include "Makefile.common"
 
-PKGREVISION=	8
+PKGREVISION=	9
 
 COMMENT=	Practical Extraction and Report Language
 

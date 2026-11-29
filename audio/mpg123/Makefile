@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.73 2025/05/03 17:04:06 nia Exp $
 
 PKGNAME=	${DISTNAME:C/[^[:alnum:]]*//}
+PKGREVISION=	1
 COMMENT=	MPEG layer 1, 2, and 3 audio player
 
 TEST_TARGET=	check

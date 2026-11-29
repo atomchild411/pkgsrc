@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.19 2026/09/07 07:07:39 pin Exp $
 
 DISTNAME=	cargo-release-1.1.5
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=crate-ci/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

@@ -2,7 +2,7 @@
 #
 
 DISTNAME=	sofia-sip-1.12.11
-PKGREVISION=	9
+PKGREVISION=	10
 CATEGORIES=	devel net comms
 MASTER_SITES=	${MASTER_SITE_SOURCEFORGE:=sofia-sip/}
 

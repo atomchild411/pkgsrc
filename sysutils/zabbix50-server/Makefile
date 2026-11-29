@@ -3,7 +3,7 @@
 # used by sysutils/zabbix50-agent/Makefile
 #
 
-PKGREVISION= 13
+PKGREVISION= 14
 .include "Makefile.common"
 
 PKGNAME=	${DISTNAME:S/-/-server-${ZABBIX_DB_TYPE}-/}

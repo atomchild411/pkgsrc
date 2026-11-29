@@ -2,7 +2,7 @@
 #
 
 DISTNAME=	kyotocabinet-1.2.79
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	databases
 MASTER_SITES=	https://dbmx.net/kyotocabinet/pkg/
 

@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.2 2026/05/25 14:02:59 wiz Exp $
 
 DISTNAME=	xleak-0.2.6
+PKGREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=bgreenwell/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2025/09/03 14:25:28 ryoon Exp $
 
 DISTNAME=	dovi_tool-2.3.0
+PKGREVISION=	1
 CATEGORIES=	audio
 MASTER_SITES=	${MASTER_SITE_GITHUB:=quietvoid/}
 GITHUB_PROJECT=	dovi_tool

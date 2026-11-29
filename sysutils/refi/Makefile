@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.11 2024/08/10 15:36:47 pin Exp $
 
 DISTNAME=	refi-3.2.1
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	${MASTER_SITE_GITLAB:=miicat/}
 GITLAB_PROJECT=	refi

@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.62 2026/05/14 16:42:11 ryoon Exp $
 
-PKGREVISION= 14
+PKGREVISION= 15
 .include "Makefile.common"
 
 COMMENT=	Enterprise-class Monitoring Solution for Everyone

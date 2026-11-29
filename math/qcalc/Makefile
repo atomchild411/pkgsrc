@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.13 2025/08/23 20:27:39 pin Exp $
 
 DISTNAME=	qcalc-0.15.3
+PKGREVISION=	1
 CATEGORIES=	math
 MASTER_SITES=	https://static.crates.io/crates/qcalc/
 EXTRACT_SUFX=	.crate

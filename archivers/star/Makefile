@@ -2,7 +2,7 @@
 
 DISTNAME=	2023-04-19
 PKGNAME=	star-1.7.0
-PKGREVISION=	2
+PKGREVISION=	3
 CATEGORIES=	archivers
 MASTER_SITES=	https://codeberg.org/schilytools/schilytools/archive/
 DIST_SUBDIR=	schilytools

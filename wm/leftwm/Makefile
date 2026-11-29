@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.17 2026/09/18 10:14:14 pin Exp $
 
 DISTNAME=	leftwm-0.5.5
+PKGREVISION=	1
 CATEGORIES=	wm
 MASTER_SITES=	${MASTER_SITE_GITHUB:=leftwm/}
 

@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.35 2026/02/26 15:19:54 ryoon Exp $
 
 DISTNAME=	pv-1.10.3
+PKGREVISION=	1
 CATEGORIES=	sysutils
 MASTER_SITES=	https://www.ivarch.com/programs/sources/
 MASTER_SITES+=	${MASTER_SITE_SOURCEFORGE:=pipeviewer/}

@@ -3,6 +3,7 @@
 #DISTNAME=	Setrixtui-0.4.2
 DISTNAME=	setrixtui-0.4.2
 #PKGNAME=	${DISTNAME:tl}
+PKGREVISION=	1
 CATEGORIES=	games
 #MASTER_SITES=	${MASTER_SITE_GITHUB:=Mjoyufull/}
 MASTER_SITES=	https://static.crates.io/crates/setrixtui/

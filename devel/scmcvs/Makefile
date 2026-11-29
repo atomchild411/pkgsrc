@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.24.2.1 2026/10/10 01:25:26 maya Exp $
 
 DISTNAME=	cvs-1.12.13
-PKGREVISION=	9
+PKGREVISION=	10
 CATEGORIES=	devel scm
 MASTER_SITES=	http://ftp.gnu.org/non-gnu/cvs/source/feature/${PKGVERSION_NOREV}/
 EXTRACT_SUFX=	.tar.bz2

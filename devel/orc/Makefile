@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.34 2026/09/10 12:11:01 adam Exp $
 
 DISTNAME=	orc-0.4.44
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	https://gstreamer.freedesktop.org/src/orc/
 EXTRACT_SUFX=	.tar.xz

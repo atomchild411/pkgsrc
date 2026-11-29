@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.13 2024/08/07 22:34:40 nia Exp $
 
 DISTNAME=	opusfile-0.12
-PKGREVISION=	3
+PKGREVISION=	4
 CATEGORIES=	audio
 MASTER_SITES=	https://downloads.xiph.org/releases/opus/
 

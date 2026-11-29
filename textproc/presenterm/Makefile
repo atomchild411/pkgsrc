@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2025/03/30 07:54:27 wiz Exp $
 
 DISTNAME=	presenterm-0.12.0
+PKGREVISION=	1
 CATEGORIES=	textproc
 MASTER_SITES=	${MASTER_SITE_GITHUB:=mfontanini/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

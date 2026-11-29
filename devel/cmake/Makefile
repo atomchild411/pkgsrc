@@ -2,7 +2,7 @@
 
 .include "Makefile.common"
 
-PKGREVISION=	3
+PKGREVISION=	4
 COMMENT=	Cross platform make
 
 USE_TOOLS+=		gmake pkg-config

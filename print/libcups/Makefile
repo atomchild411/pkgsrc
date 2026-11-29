@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.51 2026/09/02 19:04:09 wiz Exp $
 
-PKGREVISION= 3
+PKGREVISION= 4
 .include "../../print/cups/Makefile.common"
 
 PKGNAME=	libcups-${CUPS_VERS}

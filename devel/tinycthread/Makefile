@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.1 2016/09/18 14:10:50 kamil Exp $
 
 DISTNAME=	tinycthread-1.1
+PKGREVISION=	1
 CATEGORIES=	devel
 MASTER_SITES=	${MASTER_SITE_GITHUB:=tinycthread/}
 GITHUB_TAG=	v${PKGVERSION_NOREV}

@@ -1,7 +1,7 @@
 # $NetBSD: Makefile,v 1.23 2025/02/08 03:18:21 taca Exp $
 
 MODNAME=		ftp
-PKGREVISION=		4
+PKGREVISION=		5
 CATEGORIES+=		net
 COMMENT=		PHP extension for FTP access
 

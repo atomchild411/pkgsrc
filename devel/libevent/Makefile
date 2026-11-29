@@ -3,7 +3,7 @@
 .include "../../devel/libevent/Makefile.common"
 
 PKGNAME=	${DISTNAME:S/-stable//}
-PKGREVISION=	1
+PKGREVISION=	2
 COMMENT=	Asynchronous event notification library
 
 CONFLICTS+=	libev<3.9nb1

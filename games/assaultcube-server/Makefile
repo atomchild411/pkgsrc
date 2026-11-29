@@ -1,6 +1,6 @@
 # $NetBSD: Makefile,v 1.5 2025/08/22 01:49:47 nia Exp $
 
-PKGREVISION=	2
+PKGREVISION=	3
 
 BUILD_TARGET=	server
 

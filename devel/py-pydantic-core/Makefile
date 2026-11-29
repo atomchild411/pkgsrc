@@ -6,6 +6,7 @@
 # https://github.com/pydantic/pydantic/issues/12189#issuecomment-3227083571
 DISTNAME=	pydantic_core-2.46.5
 PKGNAME=	${PYPKGPREFIX}-${DISTNAME:S/_/-/}
+PKGREVISION=	1
 CATEGORIES=	devel python
 MASTER_SITES=	${MASTER_SITE_PYPI:=p/pydantic-core/}
 
