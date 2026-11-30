@@ -14,8 +14,6 @@ pbuffers come back as None, one GLX share list per thread, the root
 context never current, contexts kept while their share group lives).
 Also commit 2a3ff21 (a whole frame raises its window; a frame from
 another pbuffer than the last one goes in whole).
-Also commit e34bf38 (a frame with no rects is whole, and raises its
-window).
 
 --- src/present.c.orig
 +++ src/present.c
@@ -252,7 +250,7 @@ window).
      }
      p->flip = flip;
      return p;
-@@ -224,8 +334,48 @@
+@@ -224,8 +334,42 @@
          ieg_unlock();
          return EGL_FALSE;
      }
@@ -266,12 +264,6 @@ window).
 +        p->whole = 1;
      p->src = ctx->drawable;
 -    copy(dpy, ctx->glx, p, rects, n_rects > 0 && rects != NULL ? n_rects : 0);
-+    /* No rects means all of it changed: a whole frame like any other. A
-+     * frame WebKit draws only to show a page again (a tab switched back to,
-+     * after its painting was suspended) has no damage, so it comes this way
-+     * and must raise the window as well. */
-+    if (n_rects <= 0 || rects == NULL)
-+        p->whole = 1;
 +    /* A window just made or resized may hold nothing of the last frame (a
 +     * real server discards contents on resize when it must): the rects say
 +     * what changed since that frame, so the whole of this one goes in. */
@@ -281,8 +273,8 @@ window).
 +     * there (WebKit runs pages of different sites in different Web
 +     * processes, and the tabs of one browser window share its page area):
 +     * the one made last stays on top, so a tab switched back to drew its
-+     * frames under the other tab's. A whole frame (a tab shown again gets
-+     * one) raises the window it goes into. */
++     * frames under the other tab's. A whole frame (a tab shown again is
++     * resized to get one) raises the window it goes into. */
 +    if (p->whole)
 +        XRaiseWindow(dpy->x, p->child);
 +    copy(dpy, ctx->glx, p, rects, n_rects > 0 && rects != NULL && !p->whole ? n_rects : 0);
