@@ -12,6 +12,8 @@ accumulation, a pool budget in pixels).
 Also commits 9266e26 to eacdde5 (a VPro graphics memory budget, refused
 pbuffers come back as None, one GLX share list per thread, the root
 context never current, contexts kept while their share group lives).
+Also commit 2a3ff21 (a whole frame raises its window; a frame from
+another pbuffer than the last one goes in whole).
 
 --- src/present.c.orig
 +++ src/present.c
@@ -39,7 +41,7 @@ context never current, contexts kept while their share group lives).
      Window parent, child;
      int w, h;               /* child size = last frame size */
      int flip;
-+    int whole;              /* made or resized: the next frame goes in whole */
++    int whole;              /* made or resized, or another source: the next frame goes in whole */
      GLXDrawable src;        /* where the last frame is; None if gone */
      struct present *next;
  };
@@ -248,9 +250,18 @@ context never current, contexts kept while their share group lives).
      }
      p->flip = flip;
      return p;
-@@ -225,7 +335,25 @@
+@@ -224,8 +334,42 @@
+         ieg_unlock();
          return EGL_FALSE;
      }
++    /* A frame from another pbuffer than the last one shown goes in whole: the
++     * tabs of a WebKit Web process present into this one window, each from a
++     * pbuffer of its own, and a frame's rects say what changed since that
++     * pbuffer's own last frame, not since the frame the window shows (a tab
++     * switched to kept showing the old tab's page). A pbuffer gone counts as
++     * another (ieg_present_forget). */
++    if (p->src != ctx->drawable)
++        p->whole = 1;
      p->src = ctx->drawable;
 -    copy(dpy, ctx->glx, p, rects, n_rects > 0 && rects != NULL ? n_rects : 0);
 +    /* A window just made or resized may hold nothing of the last frame (a
@@ -258,6 +269,14 @@ context never current, contexts kept while their share group lives).
 +     * what changed since that frame, so the whole of this one goes in. */
 +    ieg_dbg(2, "present: pbuffer %#lx %dx%d -> window %#lx, %s", (unsigned long)p->src, width, height,
 +        (unsigned long)p->child, n_rects > 0 && rects != NULL && !p->whole ? "rects" : "whole");
++    /* Each process presenting into parent has a child window of its own
++     * there (WebKit runs pages of different sites in different Web
++     * processes, and the tabs of one browser window share its page area):
++     * the one made last stays on top, so a tab switched back to drew its
++     * frames under the other tab's. A whole frame (a tab shown again is
++     * resized to get one) raises the window it goes into. */
++    if (p->whole)
++        XRaiseWindow(dpy->x, p->child);
 +    copy(dpy, ctx->glx, p, rects, n_rects > 0 && rects != NULL && !p->whole ? n_rects : 0);
 +    if (p->whole && getenv("IRIX_EGL_DUMP") != NULL) {
 +        /* current: drawing to the window, reading the pbuffer (again: copy() lets go of its own context) */
